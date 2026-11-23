@@ -78,7 +78,7 @@
 - **Verlopen:** als je niet op tijd verlengt, verloopt de advertentie.
 - **Verwijderd = weg:** *"Een verwijderde advertentie kun je niet opnieuw online plaatsen."* **Verwijder daarom nooit een advertentie voordat hij in je archief staat.**
 - **Aantal advertenties:** er is geen algemeen maximum, maar in sommige categorieën geldt een limiet op het aantal gratis advertenties dat tegelijk actief mag zijn.
-- **Niet bevestigd:** hoe vaak een gratis advertentie verlengd mag worden. Eén externe bron noemt maximaal 3 keer; dat heb ik niet officieel kunnen bevestigen.
+- **Verlengen kan maximaal 3 keer.** Dat is de ervaring van de opdrachtgever en het komt overeen met een externe bron, maar het is niet officieel bevestigd. Daarna verloopt de advertentie definitief en moet hij opnieuw geplaatst worden. Uitgaande van 4 weken per periode is de maximale levensduur ongeveer 16 weken. Dit staat als instelbare standaardwaarde in de app.
 
 ### 2.4 Je eigen gegevens exporteren (AVG)
 
@@ -141,6 +141,14 @@ Legenda: **Automatisch** = de app doet het zelf, zonder Marktplaats. **Met API**
 
 Per advertentie kies je één van deze routes:
 
+0. **Link plakken (wens van de opdrachtgever, nog niet goedgekeurd).** Je plakt de link van je eigen advertentie in de app. De app haalt die ene pagina op en leest tekst, kenmerken en foto's in.
+   - **Voorwaarden:**
+     - De advertentie moet nog online staan. Een verlopen advertentie is meestal niet meer op te halen. Archiveer advertenties daarom uiterlijk bij de laatste verlenging.
+     - De app haalt de pagina op zonder in te loggen. Je account is bij het ophalen dus niet betrokken.
+     - Foto's komen in het formaat dat Marktplaats toont, dus niet het origineel. Dat is genoeg om opnieuw te plaatsen.
+   - **Risico:** dit is geautomatiseerd ophalen van een Marktplaats-pagina, ook al gaat het om één pagina per klik en om je eigen advertentie. Dat valt in het grijze gebied rond het scrapingverbod. Marktplaats kan zulke verzoeken ook blokkeren.
+   - **Terugvaloptie:** de app valt dan terug op route 1 (pagina opslaan), die dezelfde inleesfunctie gebruikt.
+   - **Status:** wordt alleen gebouwd met uitdrukkelijke toestemming van de opdrachtgever.
 1. **Pagina opslaan (aanbevolen).** Open je eigen advertentie in je browser, druk op Ctrl+S en kies "Webpagina, volledig". Sleep het opgeslagen bestand in de app. De app leest titel, omschrijving, prijs, categorie, kenmerken, advertentienummer, URL en foto's uit dat lokale bestand. Er wordt niets automatisch van Marktplaats opgehaald; jij hebt de pagina zelf geopend en opgeslagen.
    *Let op:* deze inleesfunctie moet ik bouwen en testen met een paar echte opgeslagen pagina's van jou. Als Marktplaats zijn pagina-opbouw verandert, moet de inleesfunctie worden bijgewerkt.
 2. **Snel invoeren.** Plak de teksten in het formulier van de app en sleep de foto's erin. Dit werkt altijd, ook voor advertenties die al verlopen of verwijderd zijn.
@@ -341,7 +349,8 @@ stateDiagram-v2
 | Marktplaats verandert de opbouw van zijn webpagina's | De inleesfunctie voor opgeslagen pagina's werkt dan niet meer | Snel invoeren blijft altijd werken. De inleesfunctie wordt zo gebouwd dat hij bij fouten meldt wat hij niet kon lezen, in plaats van stil verkeerde gegevens over te nemen. |
 | Marktplaats-eisen veranderen (verplichte velden, limieten) | De controle in de app loopt achter | De regels staan in een los, aanpasbaar bestand. Uiteindelijk controleert Marktplaats zelf bij het plaatsen. |
 | Exacte titel- en tekstlimieten en het maximumaantal foto's voor particulieren | Niet officieel bevestigd voor de website (de API noemt 24 tot 99 foto's, afhankelijk van type account en categorie) | In fase 2 vaststellen en in de regelset zetten. |
-| Hoe vaak verlengen mag | Onbekend (één onofficiële bron noemt 3 keer) | Jouw ervaring vragen; de app houdt per advertentie bij hoe vaak hij verlengd is. |
+| Hoe vaak verlengen mag | Volgens de opdrachtgever 3 keer; niet officieel bevestigd | Instelbaar (standaard 3). De app telt per advertentie de verlengingen en waarschuwt bij de laatste: "archiveer nu, hierna verloopt hij definitief". |
+| Link-import (route 0) wordt geblokkeerd of de pagina-opbouw verandert | Ophalen via link werkt (tijdelijk) niet | Automatisch terugvallen op "pagina opslaan" (Ctrl+S) met dezelfde inleesfunctie. |
 | Verloopdatum zonder API is een schatting | Een herinnering kan net te vroeg of te laat komen | Standaard 4 weken, per advertentie aan te passen. Marktplaats stuurt daarnaast zelf een e-mail 7 dagen vooraf. |
 | Interpretatie "opnieuw plaatsen" in de voorwaarden | Herhaald opnieuw plaatsen van dezelfde advertentie kan door Marktplaats als ongewenst worden gezien | De app stuurt eerst op verlengen, staat opnieuw plaatsen alleen toe na verlopen, en blokkeert dubbele actieve advertenties. |
 | Inhoud van de AVG-export is onbekend | Misschien zonder foto's of in een onhandig formaat | Een gratis proef; gebruiken als het bruikbaar blijkt. |
