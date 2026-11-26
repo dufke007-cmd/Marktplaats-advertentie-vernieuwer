@@ -8,3 +8,4 @@ dist/
 .claude/settings.local.json
 # Lokale testdata met echte advertenties (niet committen)
 local-data/
+dist-download/
