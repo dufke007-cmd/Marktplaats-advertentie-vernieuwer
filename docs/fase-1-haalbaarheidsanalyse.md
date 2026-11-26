@@ -141,14 +141,14 @@ Legenda: **Automatisch** = de app doet het zelf, zonder Marktplaats. **Met API**
 
 Per advertentie kies je één van deze routes:
 
-0. **Link plakken (wens van de opdrachtgever, nog niet goedgekeurd).** Je plakt de link van je eigen advertentie in de app. De app haalt die ene pagina op en leest tekst, kenmerken en foto's in.
+0. **Link plakken (goedgekeurd door de opdrachtgever en gebouwd in fase 2).** Je plakt de link van je eigen advertentie in de app. De app haalt die ene pagina op en leest tekst, kenmerken en foto's in.
    - **Voorwaarden:**
      - De advertentie moet nog online staan. Een verlopen advertentie is meestal niet meer op te halen. Archiveer advertenties daarom uiterlijk bij de laatste verlenging.
      - De app haalt de pagina op zonder in te loggen. Je account is bij het ophalen dus niet betrokken.
      - Foto's komen in het formaat dat Marktplaats toont, dus niet het origineel. Dat is genoeg om opnieuw te plaatsen.
    - **Risico:** dit is geautomatiseerd ophalen van een Marktplaats-pagina, ook al gaat het om één pagina per klik en om je eigen advertentie. Dat valt in het grijze gebied rond het scrapingverbod. Marktplaats kan zulke verzoeken ook blokkeren.
    - **Terugvaloptie:** de app valt dan terug op route 1 (pagina opslaan), die dezelfde inleesfunctie gebruikt.
-   - **Status:** wordt alleen gebouwd met uitdrukkelijke toestemming van de opdrachtgever.
+   - **Status:** goedgekeurd en gebouwd. Getest met drie echte advertenties: alle tekst, kenmerken en foto's kwamen binnen in de resolutie die Marktplaats bewaart (bijvoorbeeld 900×1600), terwijl de app zich eerlijk als "MarktplaatsReposter" identificeert.
 1. **Pagina opslaan (aanbevolen).** Open je eigen advertentie in je browser, druk op Ctrl+S en kies "Webpagina, volledig". Sleep het opgeslagen bestand in de app. De app leest titel, omschrijving, prijs, categorie, kenmerken, advertentienummer, URL en foto's uit dat lokale bestand. Er wordt niets automatisch van Marktplaats opgehaald; jij hebt de pagina zelf geopend en opgeslagen.
    *Let op:* deze inleesfunctie moet ik bouwen en testen met een paar echte opgeslagen pagina's van jou. Als Marktplaats zijn pagina-opbouw verandert, moet de inleesfunctie worden bijgewerkt.
 2. **Snel invoeren.** Plak de teksten in het formulier van de app en sleep de foto's erin. Dit werkt altijd, ook voor advertenties die al verlopen of verwijderd zijn.

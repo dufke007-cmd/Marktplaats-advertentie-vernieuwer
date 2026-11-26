@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "marktplaats-reposter"
+version = "0.2.0"
+description = "Persoonlijk archief voor eigen Marktplaats-advertenties: importeren via link, fotoarchief en opnieuw klaarzetten."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "PySide6-Essentials>=6.7",
+    "Pillow>=10",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+mpreposter-cli = "mpreposter.cli:main"
+
+[project.gui-scripts]
+mpreposter = "mpreposter.gui.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+mpreposter = ["rules.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

@@ -1,0 +1,9 @@
+{
+  "_uitleg": "Regels en standaardwaarden. Aan te passen zonder nieuwe programmaversie. Waarden met 'zeker': false zijn niet officieel bevestigd door Marktplaats.",
+  "titel_max_tekens": {"waarde": 60, "zeker": false},
+  "max_fotos": {"waarde": 24, "zeker": false},
+  "max_foto_mb": {"waarde": 8, "zeker": true},
+  "looptijd_dagen": {"waarde": 28, "zeker": true},
+  "max_verlengingen": {"waarde": 3, "zeker": false},
+  "waarschuwen_dagen_vooraf": {"waarde": 7, "zeker": true}
+}

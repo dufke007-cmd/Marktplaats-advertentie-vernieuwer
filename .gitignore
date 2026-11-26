@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.claude/settings.local.json
+# Lokale testdata met echte advertenties (niet committen)
+local-data/
